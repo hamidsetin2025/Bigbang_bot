@@ -3,7 +3,7 @@ import time
 from datetime import datetime, timedelta
 
 # توکن جدید رو جایگزین این خط کن (یا همینجا بذار)
-TOKEN = '8604260086:AAFAXy590pwsVbFcInDCE_CXq7bstdznpZY'
+TOKEN = '8604260086:AAHekjFhUfSPndCQ_3KppKFgzHDWeUJ_afI'
 bot = telebot.TeleBot(TOKEN)
 
 try:
@@ -20,13 +20,12 @@ SUPPORT_USERNAME = "Sup_Bigbang"
 FREE_ZIST_LINK = "https://t.me/Bigbangzist"  
 FREE_SHIMI_LINK = "https://t.me/Bigbangchem"  
 
-# 🍉 قیمت‌های ویژه شب یلدا (از امشب تا دوشنبه ۳۰ آذر)
 cash_prices = {
-    "cash_zist": ("بانک تست زیست جامع (نقدی - ویژه یلدا)", "400,000"),
-    "cash_shimi": ("بانک تست شیمی جامع (نقدی - ویژه یلدا)", "360,000"),
-    "cash_fizik": ("بانک تست فیزیک جامع (نقدی - ویژه یلدا)", "330,000"),
-    "cash_math": ("بانک تست ریاضی جامع (نقدی - ویژه یلدا)", "360,000"),
-    "cash_full": ("پکیج کامل هر ۴ بانک تست (نقدی - تخفیف ویژه یلدا)", "1,250,000")
+    "cash_zist": ("بانک تست زیست جامع (نقدی)", "499,000"),
+    "cash_shimi": ("بانک تست شیمی جامع (نقدی)", "449,000"),
+    "cash_fizik": ("بانک تست فیزیک جامع (نقدی)", "419,000"),
+    "cash_math": ("بانک تست ریاضی جامع (نقدی)", "449,000"),
+    "cash_full": ("پکیج کامل هر ۴ بانک تست (نقدی)", "1,500,000")
 }
 
 installment_prices = {
@@ -38,17 +37,17 @@ user_phones = {}
 
 def get_main_menu_markup():
     markup = telebot.types.InlineKeyboardMarkup()
-    markup.row(telebot.types.InlineKeyboardButton("🍉 خرید نقدی (تخفیف ویژه یلدا)", callback_data="mode_cash"))
+    markup.row(telebot.types.InlineKeyboardButton("💳 خرید نقدی", callback_data="mode_cash"))
     markup.row(telebot.types.InlineKeyboardButton("🤝 خرید اقساطی (ویژه پکیج کامل)", callback_data="mode_installment"))
     return markup
 
 def get_cash_markup():
     markup = telebot.types.InlineKeyboardMarkup()
-    markup.row(telebot.types.InlineKeyboardButton("🧬 زیست جامع - 400,000 تومان (ویژه یلدا)", callback_data="cash_zist"))
-    markup.row(telebot.types.InlineKeyboardButton("🧪 شیمی جامع - 360,000 تومان (ویژه یلدا)", callback_data="cash_shimi"))
-    markup.row(telebot.types.InlineKeyboardButton("⚗️ فیزیک جامع - 330,000 تومان (ویژه یلدا)", callback_data="cash_fizik"))
-    markup.row(telebot.types.InlineKeyboardButton("📐 ریاضی جامع - 360,000 تومان (ویژه یلدا)", callback_data="cash_math"))
-    markup.row(telebot.types.InlineKeyboardButton("🍉 پکیج کامل ۴ درس - 1,250,000 تومان (تخفیف ویژه یلدا)", callback_data="cash_full"))
+    markup.row(telebot.types.InlineKeyboardButton("🧬 زیست جامع - 499,000 تومان", callback_data="cash_zist"))
+    markup.row(telebot.types.InlineKeyboardButton("🧪 شیمی جامع - 449,000 تومان", callback_data="cash_shimi"))
+    markup.row(telebot.types.InlineKeyboardButton("⚗️ فیزیک جامع - 419,000 تومان", callback_data="cash_fizik"))
+    markup.row(telebot.types.InlineKeyboardButton("📐 ریاضی جامع - 449,000 تومان", callback_data="cash_math"))
+    markup.row(telebot.types.InlineKeyboardButton("🔥 پکیج کامل ۴ درس - 1,500,000 تومان", callback_data="cash_full"))
     markup.row(telebot.types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_to_main"))
     return markup
 
@@ -74,15 +73,9 @@ def get_persistent_keyboard():
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
     try:
-        welcome_text = (
-            "سلام! به ربات بانک تست بیگ‌بنگ خوش آمدید. 🍉✨\n\n"
-            "🎁 **تخفیف ویژه شب یلدا از امشب تا دوشنبه ۳۰ آذر فعال است!**\n\n"
-            "لطفاً نوع خرید خود را انتخاب کنید:"
-        )
         bot.send_message(
             message.chat.id, 
-            welcome_text, 
-            parse_mode="Markdown",
+            "سلام! به ربات بانک تست بیگ‌بنگ خوش آمدید. لطفاً نوع خرید خود را انتخاب کنید:", 
             reply_markup=get_main_menu_markup()
         )
         bot.send_message(
@@ -105,7 +98,7 @@ def handle_persistent_buttons(message):
         if message.text == "🏠 منوی اصلی / شروع":
             bot.send_message(
                 message.chat.id,
-                "سلام دوباره! به منوی اصلی برگشتیم. 🍉 تخفیف ویژه یلدا تا دوشنبه ۳۰ آذر فعاله.\n\nلطفاً نوع خرید خود را انتخاب کنید:",
+                "سلام دوباره! به منوی اصلی برگشتیم. لطفاً نوع خرید خود را انتخاب کنید:",
                 reply_markup=get_main_menu_markup()
             )
         elif message.text == "🎁 زیست پارسال (رایگان)":
@@ -135,7 +128,6 @@ def handle_persistent_buttons(message):
         elif message.text == "📖 توضیحات بانک تست‌ها":
             description_text = (
                 "🔥 پرواز به سمت درصد ۱۰۰ با بانک تست‌های خفنِ «بیگ‌‌بنگ»! 🔥\n\n"
-                "🍉 **جشنواره تخفیف ویژه شب یلدا: از امشب تا دوشنبه ۳۰ آذر!**\n\n"
                 "رفیق، اگر دنبال اینی که تو کنکور بترکونی و دیگه توی درس‌های اختصاصی لنگ هیچ منبعی نباشی، درست اومدی! ما اینجا گلِ سرسبدِ سوالات آزمون‌های معتبر کشور رو برات یکجا جمع کردیم تا هیچ نکته‌ای از دستت در نره. 🎯\n\n"
                 "📌 تو این پکیج چی داریم؟\n\n"
                 "🧬 زیست‌شناسی:\n"
@@ -171,13 +163,11 @@ def handle_persistent_buttons(message):
                 "🛡 خیالت راحتِ راحت؛ تضمین ۱۰۰ درصدی!\n"
                 "انقدر از کارمون مطمئنیم که تضمین برگشت وجه در صورت نارضایتی گذاشتیم تا با خیالِ تختِ تخت خرید کنی.\n\n"
                 "💡 با این بانک تست، پرونده‌ی کتاب‌های کمک‌درسی قطور و گیج‌کننده برای همیشه بسته میشه و کاملاً بی‌نیاز میشی.\n\n"
-                "⏳ **مهلت تخفیف ویژه یلدا: از امشب تا دوشنبه ۳۰ آذر**\n"
                 "👇 همین الان نوع خرید خود رو انتخاب کن:"
             )
             bot.send_message(
                 message.chat.id,
                 description_text,
-                parse_mode="Markdown",
                 reply_markup=get_main_menu_markup()
             )
     except Exception as e:
@@ -198,8 +188,7 @@ def handle_contact(message):
                 (
                     "🤝 بخش خرید اقساطی ویژه پکیج کامل\n\n"
                     "💰 قیمت کل: ۱,۷۰۰,۰۰۰ تومان\n"
-                    "📋 شرایط پرداخت: قسط اول ۸۵۰,۰۰۰ تومان (همین الان) + قسط دوم ۸۵۰,۰۰۰ تومان (دقیقاً یک ماه بعد)\n"
-                    "⏳ مهلت ثبت‌نام: از امشب تا دوشنبه ۳۰ آذر\n\n"
+                    "📋 شرایط پرداخت: قسط اول ۸۵۰,۰۰۰ تومان (همین الان) + قسط دوم ۸۵۰,۰۰۰ تومان (دقیقاً یک ماه بعد)\n\n"
                     "محصول خود را انتخاب کنید:"
                 ),
                 reply_markup=get_installment_markup()
@@ -282,7 +271,7 @@ def handle_mode_selection(call):
             bot.edit_message_text(
                 chat_id=call.message.chat.id,
                 message_id=call.message.message_id,
-                text="🍉 بخش خرید نقدی (تخفیف ویژه شب یلدا تا دوشنبه ۳۰ آذر)\n\nمحصول مورد نظر خود را انتخاب کنید:",
+                text="💳 بخش خرید نقدی\n\nمحصول مورد نظر خود را انتخاب کنید:",
                 reply_markup=get_cash_markup()
             )
         except Exception as e:
@@ -309,8 +298,7 @@ def handle_mode_selection(call):
                     text=(
                         "🤝 بخش خرید اقساطی ویژه پکیج کامل\n\n"
                         "💰 قیمت کل: ۱,۷۰۰,۰۰۰ تومان\n"
-                        "📋 شرایط پرداخت: قسط اول ۸۵۰,۰۰۰ تومان (همین الان) + قسط دوم ۸۵۰,۰۰۰ تومان (دقیقاً یک ماه بعد)\n"
-                        "⏳ مهلت ثبت‌نام: از امشب تا دوشنبه ۳۰ آذر\n\n"
+                        "📋 شرایط پرداخت: قسط اول ۸۵۰,۰۰۰ تومان (همین الان) + قسط دوم ۸۵۰,۰۰۰ تومان (دقیقاً یک ماه بعد)\n\n"
                         "محصول خود را انتخاب کنید:"
                     ),
                     reply_markup=get_installment_markup()
@@ -323,7 +311,7 @@ def handle_mode_selection(call):
             bot.edit_message_text(
                 chat_id=call.message.chat.id,
                 message_id=call.message.message_id,
-                text="سلام! به منوی اصلی برگشتیم. 🍉 تخفیف ویژه یلدا تا دوشنبه ۳۰ آذر فعاله.\n\nلطفاً نوع خرید خود را انتخاب کنید:",
+                text="سلام! به منوی اصلی برگشتیم. لطفاً نوع خرید خود را انتخاب کنید:",
                 reply_markup=get_main_menu_markup()
             )
         except Exception as e:
@@ -343,8 +331,7 @@ def handle_buy_callback(call):
         user_selected_product[user_id] = f"{item_name} (نقدی)"
         text = (
             f"🛒 خرید نقدی: {item_name}\n\n"
-            f"💵 مبلغ قابل پرداخت (تخفیف یلدا): {price} تومان\n"
-            "⏳ معتبر از امشب تا دوشنبه ۳۰ آذر\n\n"
+            f"💵 مبلغ قابل پرداخت: {price} تومان\n\n"
             "💳 شماره کارت: 5022291535771289 به نام سیدحمیدرضامحسنی راد\n\n"
             "📷 لطفاً وجه را واریز کرده و عکس فیش را همینجا ارسال کنید."
         )
@@ -355,8 +342,7 @@ def handle_buy_callback(call):
         text = (
             f"🛒 خرید اقساطی: {item_name}\n\n"
             f"📋 شرایط پرداخت: {price_info}\n"
-            f"📱 شماره تماس شما: {phone}\n"
-            "⏳ مهلت ثبت‌نام: از امشب تا دوشنبه ۳۰ آذر\n\n"
+            f"📱 شماره تماس شما: {phone}\n\n"
             "💳 شماره کارت برای واریز قسط اول: 5022291535771289 به نام سیدحمیدرضامحسنی راد\n\n"
             "📷 لطفاً قسط اول را واریز کرده و عکس فیش آن را همینجا ارسال کنید."
         )
