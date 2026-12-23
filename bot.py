@@ -3,7 +3,7 @@ import time
 from datetime import datetime
 
 # توکن جدید و سالم رو از BotFather بگیر و اینجا بذار
-TOKEN = '8604260086:AAFxWw9twhq6Itwu3tQzq2cLisC38fVTytE'
+TOKEN = 'YOUR_NEW_BOT_TOKEN_HERE'
 bot = telebot.TeleBot(TOKEN)
 
 try:
@@ -20,28 +20,55 @@ SUPPORT_USERNAME = "Sup_Bigbang"
 FREE_ZIST_LINK = "https://t.me/Bigbangzist"
 FREE_SHIMI_LINK = "https://t.me/Bigbangchem"
 
-cash_prices = {
-    "cash_zist": ("بانک تست زیست جامع (نقدی)", "499,000"),
-    "cash_shimi": ("بانک تست شیمی جامع (نقدی)", "449,000"),
-    "cash_fizik": ("بانک تست فیزیک جامع (نقدی)", "419,000"),
-    "cash_math": ("بانک تست ریاضی جامع (نقدی)", "449,000"),
-    "cash_full": ("پکیج کامل هر ۴ بانک تست (نقدی)", "1,500,000")
+WELCOME_TEXT = (
+    "سلام! به ربات بانک تست بیگ‌بنگ خوش آمدید. 🌟\n\n"
+    "لطفاً بخش مورد نظر خود را انتخاب کنید:"
+)
+
+# 📘 قیمت‌های دوره جامع (نقدی)
+comprehensive_prices = {
+    "comp_zist": ("بانک تست زیست جامع", "499,000"),
+    "comp_shimi": ("بانک تست شیمی جامع", "449,000"),
+    "comp_fizik": ("بانک تست فیزیک جامع", "419,000"),
+    "comp_math": ("بانک تست ریاضی جامع", "449,000"),
+    "comp_full": ("پکیج کامل هر ۴ بانک تست (جامع)", "1,500,000")
 }
 
+# 📗 قیمت‌های پایه دهم
+grade10_prices = {
+    "g10_zist": ("بانک تست زیست دهم", "180,000"),
+    "g10_shimi": ("بانک تست شیمی دهم", "160,000"),
+    "g10_fizik": ("بانک تست فیزیک دهم", "160,000"),
+    "g10_full": ("پکیج کامل پایه دهم (هر ۳ درس - تخفیف ویژه)", "400,000")
+}
+
+all_products = {**comprehensive_prices, **grade10_prices}
 user_selected_product = {}
 
 def get_main_menu_markup():
     markup = telebot.types.InlineKeyboardMarkup()
-    markup.row(telebot.types.InlineKeyboardButton("💳 خرید نقدی", callback_data="mode_cash"))
+    markup.row(
+        telebot.types.InlineKeyboardButton("📚 دوره جامع", callback_data="menu_comprehensive"),
+        telebot.types.InlineKeyboardButton("🌱 پایه دهم", callback_data="menu_grade10")
+    )
     return markup
 
-def get_cash_markup():
+def get_comprehensive_markup():
     markup = telebot.types.InlineKeyboardMarkup()
-    markup.row(telebot.types.InlineKeyboardButton("🧬 زیست جامع - 499,000 تومان", callback_data="cash_zist"))
-    markup.row(telebot.types.InlineKeyboardButton("🧪 شیمی جامع - 449,000 تومان", callback_data="cash_shimi"))
-    markup.row(telebot.types.InlineKeyboardButton("⚗️ فیزیک جامع - 419,000 تومان", callback_data="cash_fizik"))
-    markup.row(telebot.types.InlineKeyboardButton("📐 ریاضی جامع - 449,000 تومان", callback_data="cash_math"))
-    markup.row(telebot.types.InlineKeyboardButton("🔥 پکیج کامل ۴ درس - 1,500,000 تومان", callback_data="cash_full"))
+    markup.row(telebot.types.InlineKeyboardButton("🧬 زیست جامع - 499,000 تومان", callback_data="comp_zist"))
+    markup.row(telebot.types.InlineKeyboardButton("🧪 شیمی جامع - 449,000 تومان", callback_data="comp_shimi"))
+    markup.row(telebot.types.InlineKeyboardButton("⚗️ فیزیک جامع - 419,000 تومان", callback_data="comp_fizik"))
+    markup.row(telebot.types.InlineKeyboardButton("📐 ریاضی جامع - 449,000 تومان", callback_data="comp_math"))
+    markup.row(telebot.types.InlineKeyboardButton("🔥 پکیج کامل ۴ درس - 1,500,000 تومان", callback_data="comp_full"))
+    markup.row(telebot.types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_to_main"))
+    return markup
+
+def get_grade10_markup():
+    markup = telebot.types.InlineKeyboardMarkup()
+    markup.row(telebot.types.InlineKeyboardButton("🧬 زیست دهم - 180,000 تومان", callback_data="g10_zist"))
+    markup.row(telebot.types.InlineKeyboardButton("🧪 شیمی دهم - 160,000 تومان", callback_data="g10_shimi"))
+    markup.row(telebot.types.InlineKeyboardButton("⚗️ فیزیک دهم - 160,000 تومان", callback_data="g10_fizik"))
+    markup.row(telebot.types.InlineKeyboardButton("🔥 پکیج کامل ۳ درس - 400,000 تومان (تخفیف ویژه)", callback_data="g10_full"))
     markup.row(telebot.types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_to_main"))
     return markup
 
@@ -63,7 +90,7 @@ def send_welcome(message):
     try:
         bot.send_message(
             message.chat.id,
-            "سلام! به ربات بانک تست بیگ‌بنگ خوش آمدید. لطفاً محصول یا بخش مورد نظر خود را انتخاب کنید:",
+            WELCOME_TEXT,
             reply_markup=get_main_menu_markup()
         )
         bot.send_message(
@@ -86,7 +113,7 @@ def handle_persistent_buttons(message):
         if message.text == "🏠 منوی اصلی / شروع":
             bot.send_message(
                 message.chat.id,
-                "سلام دوباره! به منوی اصلی برگشتیم. لطفاً نوع خرید خود را انتخاب کنید:",
+                WELCOME_TEXT,
                 reply_markup=get_main_menu_markup()
             )
         elif message.text == "🎁 زیست پارسال (رایگان)":
@@ -151,7 +178,7 @@ def handle_persistent_buttons(message):
                 "🛡 خیالت راحتِ راحت؛ تضمین ۱۰۰ درصدی!\n"
                 "انقدر از کارمون مطمئنیم که تضمین برگشت وجه در صورت نارضایتی گذاشتیم تا با خیالِ تختِ تخت خرید کنی.\n\n"
                 "💡 با این بانک تست، پرونده‌ی کتاب‌های کمک‌درسی قطور و گیج‌کننده برای همیشه بسته میشه و کاملاً بی‌نیاز میشی.\n\n"
-                "👇 همین الان نوع خرید خود رو انتخاب کن:"
+                "👇 بخش مورد نظر خود رو انتخاب کن:"
             )
             bot.send_message(
                 message.chat.id,
@@ -215,36 +242,47 @@ def handle_receipt(message):
     except Exception as e:
         print(f"User receipt ack error: {e}")
 
-@bot.callback_query_handler(func=lambda call: call.data in ["mode_cash", "back_to_main"])
-def handle_mode_selection(call):
+@bot.callback_query_handler(func=lambda call: call.data in ["menu_comprehensive", "menu_grade10", "back_to_main"])
+def handle_menu_selection(call):
     try:
         bot.answer_callback_query(call.id)
     except Exception:
         pass
 
-    if call.data == "mode_cash":
+    if call.data == "menu_comprehensive":
         try:
             bot.edit_message_text(
                 chat_id=call.message.chat.id,
                 message_id=call.message.message_id,
-                text="💳 بخش خرید نقدی\n\nمحصول مورد نظر خود را انتخاب کنید:",
-                reply_markup=get_cash_markup()
+                text="📚 بخش دوره جامع\n\nمحصول مورد نظر خود را انتخاب کنید:",
+                reply_markup=get_comprehensive_markup()
             )
         except Exception as e:
-            print(f"Edit cash menu error: {e}")
+            print(f"Edit comprehensive menu error: {e}")
+
+    elif call.data == "menu_grade10":
+        try:
+            bot.edit_message_text(
+                chat_id=call.message.chat.id,
+                message_id=call.message.message_id,
+                text="🌱 بخش پایه دهم\n\nمحصول مورد نظر خود را انتخاب کنید:",
+                reply_markup=get_grade10_markup()
+            )
+        except Exception as e:
+            print(f"Edit grade10 menu error: {e}")
 
     elif call.data == "back_to_main":
         try:
             bot.edit_message_text(
                 chat_id=call.message.chat.id,
                 message_id=call.message.message_id,
-                text="سلام! به منوی اصلی برگشتیم. لطفاً نوع خرید خود را انتخاب کنید:",
+                text=WELCOME_TEXT,
                 reply_markup=get_main_menu_markup()
             )
         except Exception as e:
             print(f"Back main error: {e}")
 
-@bot.callback_query_handler(func=lambda call: call.data in cash_prices)
+@bot.callback_query_handler(func=lambda call: call.data in all_products)
 def handle_buy_callback(call):
     try:
         bot.answer_callback_query(call.id)
@@ -252,11 +290,11 @@ def handle_buy_callback(call):
         pass
 
     user_id = call.from_user.id
-    item_name, price = cash_prices[call.data]
+    item_name, price = all_products[call.data]
     user_selected_product[user_id] = item_name
 
     text = (
-        f"🛒 خرید نقدی: {item_name}\n\n"
+        f"🛒 خرید {item_name}\n\n"
         f"💵 مبلغ قابل پرداخت: {price} تومان\n\n"
         "💳 شماره کارت: 5022291535771289 به نام سیدحمیدرضامحسنی راد\n\n"
         "📷 لطفاً وجه را واریز کرده و عکس فیش را همینجا ارسال کنید."
