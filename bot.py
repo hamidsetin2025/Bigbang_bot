@@ -3,7 +3,7 @@ import time
 from datetime import datetime
 
 # توکن جدید و سالم رو از BotFather بگیر و اینجا بذار
-TOKEN = 'YOUR_NEW_BOT_TOKEN_HERE'
+TOKEN = '8604260086:AAFxWw9twhq6Itwu3tQzq2cLisC38fVTytE'
 bot = telebot.TeleBot(TOKEN)
 
 try:
