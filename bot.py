@@ -3,7 +3,7 @@ import time
 from datetime import datetime, timedelta
 
 # توکن جدید رو جایگزین این خط کن (یا همینجا بذار)
-TOKEN = '8604260086:AAHekjFhUfSPndCQ_3KppKFgzHDWeUJ_afI'
+TOKEN = '8604260086:AAFxWw9twhq6Itwu3tQzq2cLisC38fVTytE'
 bot = telebot.TeleBot(TOKEN)
 
 try:
